@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amy Michael — Small-business owner building with Grok Bot</title>
+  <meta name="description" content="Amy Michael is a small-business owner who runs HandyPros STL, Silk &amp; Stay, and Sage 132 Botanica with a team of more than 20 Grok Bots.">
+  <link rel="canonical" href="https://amy-michael-builds.netlify.app/">
+  <meta property="og:title" content="Amy Michael — Building with Grok Bot">
+  <meta property="og:description" content="A small-business owner, not a developer, running three businesses with a team of Grok Bots.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/sage132.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3eee4;
+      --bg-deep: #ebe4d6;
+      --paper: #fffcf7;
+      --ink: #1c1915;
+      --muted: #5e574c;
+      --line: #d7d0c3;
+      --accent: #2c4a38;
+      --accent-soft: #3d5c49;
+      --chip: #e7efe8;
+      --shadow: 0 10px 30px rgba(40, 32, 20, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 480px at 10% -10%, #efe6d4 0%, transparent 60%),
+        radial-gradient(900px 420px at 100% 0%, #e4ece4 0%, transparent 55%),
+        var(--bg);
+      font-family: Figtree, "Segoe UI", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      letter-spacing: -0.011em;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-soft); }
+
+    .wrap {
+      width: min(1080px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.75rem 0 4.5rem;
+    }
+
+    header {
+      display: grid;
+      gap: 0.85rem;
+      padding: 1.25rem 0 2.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.8rem, 8vw, 5.1rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .tagline {
+      margin: 0.15rem 0 0;
+      font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+      color: var(--muted);
+    }
+
+    .x-link {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+      padding: 0.45rem 0.8rem 0.45rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .x-link:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .x-link svg { width: 1rem; height: 1rem; }
+
+    .bio {
+      max-width: 42rem;
+      margin: 2.4rem 0 3rem;
+      font-size: 1.18rem;
+      color: #2b261f;
+    }
+
+    h2 {
+      margin: 0 0 1.15rem;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 800px) {
+      .cards { grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
+      header { padding-top: 2rem; }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      min-height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(40, 32, 20, 0.12);
+      outline: none;
+    }
+
+    .thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--line);
+    }
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.45s ease;
+    }
+    .card:hover .thumb img { transform: scale(1.03); }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 1.05rem 1.1rem 1.2rem;
+      flex: 1;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.22rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      flex: 1;
+    }
+
+    .visit {
+      margin-top: 0.4rem;
+      font-weight: 650;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+    .card:hover .visit { text-decoration: underline; }
+
+    .team {
+      margin-top: 3.25rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+    .team p.intro {
+      margin: -0.35rem 0 1.15rem;
+      color: var(--muted);
+      max-width: 40rem;
+    }
+
+    .roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .roles li {
+      background: var(--chip);
+      color: var(--accent);
+      border: 1px solid #d3e0d6;
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 3.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      justify-content: space-between;
+    }
+    footer a { color: inherit; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .thumb img { transition: none; }
+      .card:hover { transform: none; }
+      .card:hover .thumb img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Portfolio</p>
+      <h1>Amy Michael</h1>
+      <p class="tagline">Small-business owner building with Grok&nbsp;Bot</p>
+      <a class="x-link" href="https://x.com/penelopesaidso" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        @penelopesaidso
+      </a>
+      <a class="x-link" href="https://github.com/ThatHandyLady" target="_blank" rel="noopener noreferrer" style="margin-left:8px">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        ThatHandyLady
+      </a>
+    </header>
+
+    <p class="bio">I’m a small-business owner, not a developer, and I run my businesses with a team of more than 20 Grok Bots. I’d love to show what a non-technical operator can build with Grok and give feedback from that side.</p>
+
+    <section aria-labelledby="work-heading">
+      <h2 id="work-heading">Work</h2>
+      <div class="cards">
+        <a class="card" href="https://www.handypros.help" target="_blank" rel="noopener noreferrer">
+          <div class="thumb">
+            <img src="images/handypros.jpg" width="1600" height="1000" alt="Homepage of HandyPros STL, a St. Louis handyman company">
+          </div>
+          <div class="card-body">
+            <h3>HandyPros STL</h3>
+            <p>A St. Louis handyman company. Grok Bots handle Google review replies, Nextdoor leads, finance, operations and customer follow-ups.</p>
+            <span class="visit">Visit handypros.help</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://silkandstay.co" target="_blank" rel="noopener noreferrer">
+          <div class="thumb">
+            <img src="images/silkandstay.jpg" width="1600" height="1000" alt="Homepage of Silk &amp; Stay, a short-term rental mural and staging studio">
+          </div>
+          <div class="card-body">
+            <h3>Silk &amp; Stay</h3>
+            <p>A mural-forward short-term rental design and staging brand, launched with a lead bot running its own team for design, client delivery, content and market research.</p>
+            <span class="visit">Visit silkandstay.co</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://sage132-staging.pages.dev/" target="_blank" rel="noopener noreferrer">
+          <div class="thumb">
+            <img src="images/sage132.jpg" width="1600" height="1000" alt="Staging preview of the new Sage 132 Botanica website">
+          </div>
+          <div class="card-body">
+            <h3>Sage 132 Botanica</h3>
+            <p>A handmade botanical skin care shop Amy is helping launch. Its lead, marketing and web bots rebuilt the site. This is the new site preview.</p>
+            <span class="visit">Visit the site preview</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="team" aria-labelledby="team-heading">
+      <h2 id="team-heading">My bot team</h2>
+      <p class="intro">The bots around these businesses cover the roles below. Each one runs everything by me before anything is posted, sent, or changed on a live site.</p>
+      <ul class="roles">
+        <li>Lead bots</li>
+        <li>Review replies</li>
+        <li>Lead replies</li>
+        <li>Finance</li>
+        <li>Ops advisor</li>
+        <li>Content and affiliate</li>
+        <li>Market research</li>
+        <li>Web dev</li>
+        <li>Inbox keeper</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Amy Michael · St. Louis</span>
+      <a href="https://x.com/penelopesaidso" target="_blank" rel="noopener noreferrer">x.com/penelopesaidso</a>
+      <a href="https://github.com/ThatHandyLady" target="_blank" rel="noopener noreferrer">github.com/ThatHandyLady</a>
+    </footer>
+  </div>
+</body>
+</html>
